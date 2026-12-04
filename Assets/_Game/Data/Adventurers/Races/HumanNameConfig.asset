@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc7dec7029be12046837a36183d54179, type: 3}
+  m_Name: HumanNameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Core.Adventurers.AdventurerNameConfig
+  Race: 0
+  MaleNames:
+  - Leon
+  - Arthur
+  - Edward
+  - Lucas
+  - Oliver
+  - Henry
+  - Victor
+  - Alfred
+  - Felix
+  - Roland
+  FemaleNames:
+  - Emma
+  - Alice
+  - Sophia
+  - Luna
+  - Clara
+  - Elena
+  - Iris
+  - Rose
+  - Lydia
+  - Isabel
+  FamilyNames:
+  - Blackwood
+  - Ashford
+  - Silverstone
+  - Ravenwood
+  - Whitefield
+  - Westbrook
+  - Ironwood
+  - Greenfield
+  - Oakheart
+  - Stonebridge

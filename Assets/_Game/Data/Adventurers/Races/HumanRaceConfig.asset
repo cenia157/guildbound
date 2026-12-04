@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47c93fb3ccd5ef04b936c81c8a5f1c95, type: 3}
+  m_Name: HumanRaceConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Core.Adventurers.AdventurerRaceConfig
+  Race: 0
+  InitialAbilityRange:
+    Health:
+      Min: 80
+      Max: 120
+    Mana:
+      Min: 20
+      Max: 40
+    Strength:
+      Min: 10
+      Max: 25
+    Intelligence:
+      Min: 10
+      Max: 25
+    AttackSpeed:
+      Min: 0.7
+      Max: 1
+    MovementSpeed:
+      Min: 2.5
+      Max: 3
+    Evasion:
+      Min: 0.01
+      Max: 0.05
+  PotentialRange:
+    Health:
+      Min: 200
+      Max: 350
+    Mana:
+      Min: 60
+      Max: 150
+    Strength:
+      Min: 40
+      Max: 80
+    Intelligence:
+      Min: 40
+      Max: 80
+    AttackSpeed:
+      Min: 1.2
+      Max: 1.8
+    MovementSpeed:
+      Min: 3.5
+      Max: 4.5
+    Evasion:
+      Min: 0.1
+      Max: 0.2
