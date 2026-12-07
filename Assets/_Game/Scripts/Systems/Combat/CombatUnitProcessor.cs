@@ -22,10 +22,12 @@ namespace Guildbound.Systems.Combat
             if (deltaTime <= 0f || attackRange <= 0f)
                 return;
 
+            // 1. 공격 쿨타임 갱신
             CombatAttackTimer.Tick(
                 combatant.CombatState,
                 deltaTime);
 
+            // 2. 공격 대상 탐색
             ICombatant target =
                 CombatTargetFinder.FindNearestEnemy(
                     combatant,
@@ -34,6 +36,12 @@ namespace Guildbound.Systems.Combat
             if (target == null)
                 return;
 
+            // 3. 공격 대상 방향 바라보기
+            CombatFacing.FaceTarget(
+                combatant,
+                target);
+
+            // 4. 공격 범위 확인 및 이동
             if (!CombatMovement.IsInRange(
                 combatant,
                 target,
@@ -48,11 +56,13 @@ namespace Guildbound.Systems.Combat
                 return;
             }
 
+            // 5. 공격 가능 여부 확인
             if (!CombatAttackTimer.CanAttack(
                 combatant.Stats,
                 combatant.CombatState))
                 return;
 
+            // 6. 공격 실행
             ExecuteAttack(combatant, target);
         }
 
