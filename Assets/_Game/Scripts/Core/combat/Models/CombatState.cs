@@ -10,6 +10,8 @@ namespace Guildbound.Core.Combat
 
         public float AttackCooldown;
 
+        public string CurrentTargetId;
+
         public bool IsDead => CurrentHealth <= 0f;
     }
 }

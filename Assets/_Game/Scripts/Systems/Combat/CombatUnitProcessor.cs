@@ -18,7 +18,8 @@ namespace Guildbound.Systems.Combat
             if (!combatant.IsInitialized || combatant.IsDead)
                 return;
 
-            float attackRange = combatant.Stats.AttackRange;
+            float attackRange =
+                combatant.Stats.AttackRange;
 
             if (deltaTime <= 0f || attackRange <= 0f)
                 return;
@@ -28,19 +29,21 @@ namespace Guildbound.Systems.Combat
                 deltaTime);
 
             ICombatant target =
-                CombatTargetFinder.FindNearestEnemy(
+                CombatTargetSelector.SelectTarget(
                     combatant,
                     combatants);
 
             if (target == null)
                 return;
 
-            CombatFacing.FaceTarget(combatant, target);
+            CombatFacing.FaceTarget(
+                combatant,
+                target);
 
             if (!CombatMovement.IsInRange(
-                combatant,
-                target,
-                attackRange))
+                    combatant,
+                    target,
+                    attackRange))
             {
                 CombatMovement.MoveTowards(
                     combatant,
@@ -52,8 +55,8 @@ namespace Guildbound.Systems.Combat
             }
 
             if (!CombatAttackTimer.CanAttack(
-                combatant.Stats,
-                combatant.CombatState))
+                    combatant.Stats,
+                    combatant.CombatState))
                 return;
 
             ExecuteAttack(combatant, target);
@@ -91,7 +94,8 @@ namespace Guildbound.Systems.Combat
 
             if (target.IsDead)
             {
-                Debug.Log($"[Combat Death] {target.Name}");
+                Debug.Log(
+                    $"[Combat Death] {target.Name}");
             }
         }
     }
