@@ -1,3 +1,4 @@
+
 using System;
 using Guildbound.Core.Combat;
 using Guildbound.Core.Monsters;
@@ -40,6 +41,8 @@ namespace Guildbound.Systems.Monsters
 
                 PhysicalDefense = source.PhysicalDefense,
                 MagicDefense = source.MagicDefense,
+
+                BasicAttackDamageType = source.BasicAttackDamageType,
 
                 AttackRange = source.AttackRange,
                 CriticalRate = source.CriticalRate,

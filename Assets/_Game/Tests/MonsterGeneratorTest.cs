@@ -1,6 +1,8 @@
+
 using System.Text;
 using System.Collections.Generic;
 using UnityEngine;
+using Guildbound.Core.Combat;
 using Guildbound.Core.Monsters;
 using Guildbound.Systems.Monsters;
 
@@ -36,6 +38,11 @@ namespace Guildbound.Tests
                         monsterConfig.BaseStats.AttackRange),
                     "Monster attack range was not copied correctly.");
 
+                Debug.Assert(
+                    monster.Stats.BasicAttackDamageType ==
+                    monsterConfig.BaseStats.BasicAttackDamageType,
+                    "Monster attack damage type was not copied correctly.");
+
                 PrintMonster(monster);
             }
 
@@ -58,6 +65,7 @@ namespace Guildbound.Tests
             sb.AppendLine($"MaxMana: {monster.Stats.MaxMana:F2}");
             sb.AppendLine($"PhysicalAttack: {monster.Stats.PhysicalAttack:F2}");
             sb.AppendLine($"MagicAttack: {monster.Stats.MagicAttack:F2}");
+            sb.AppendLine($"BasicAttackDamageType: {monster.Stats.BasicAttackDamageType}");
             sb.AppendLine($"AttackRange: {monster.Stats.AttackRange:F2}");
             sb.AppendLine($"CriticalRate: {monster.Stats.CriticalRate:P2}");
             sb.AppendLine($"AttackSpeed: {monster.Stats.AttackSpeed:F2}");
@@ -80,12 +88,23 @@ namespace Guildbound.Tests
             float originalHealth = second.CombatState.CurrentHealth;
             float originalAttackRange = second.Stats.AttackRange;
 
+            DamageType originalDamageType =
+                second.Stats.BasicAttackDamageType;
+
             float configAttack = monsterConfig.BaseStats.PhysicalAttack;
             float configAttackRange = monsterConfig.BaseStats.AttackRange;
+
+            DamageType configDamageType =
+                monsterConfig.BaseStats.BasicAttackDamageType;
 
             first.Stats.PhysicalAttack += 10f;
             first.CombatState.CurrentHealth -= 10f;
             first.Stats.AttackRange += 3f;
+
+            first.Stats.BasicAttackDamageType =
+                first.Stats.BasicAttackDamageType == DamageType.Physical
+                    ? DamageType.Magical
+                    : DamageType.Physical;
 
             bool statsIndependent =
                 second.Stats.PhysicalAttack == originalAttack;
@@ -98,6 +117,10 @@ namespace Guildbound.Tests
                     second.Stats.AttackRange,
                     originalAttackRange);
 
+            bool damageTypeIndependent =
+                second.Stats.BasicAttackDamageType ==
+                originalDamageType;
+
             bool configUnchanged =
                 monsterConfig.BaseStats.PhysicalAttack == configAttack;
 
@@ -106,21 +129,33 @@ namespace Guildbound.Tests
                     monsterConfig.BaseStats.AttackRange,
                     configAttackRange);
 
+            bool configDamageTypeUnchanged =
+                monsterConfig.BaseStats.BasicAttackDamageType ==
+                configDamageType;
+
             Debug.Log(
                 "===== Independence Test =====\n" +
                 $"CombatStats: {statsIndependent}\n" +
                 $"CombatState: {stateIndependent}\n" +
                 $"AttackRange: {attackRangeIndependent}\n" +
+                $"DamageType: {damageTypeIndependent}\n" +
                 $"Config Unchanged: {configUnchanged}\n" +
-                $"Config AttackRange Unchanged: {configAttackRangeUnchanged}");
+                $"Config AttackRange Unchanged: {configAttackRangeUnchanged}\n" +
+                $"Config DamageType Unchanged: {configDamageTypeUnchanged}");
 
             Debug.Assert(statsIndependent, "CombatStats is shared.");
             Debug.Assert(stateIndependent, "CombatState is shared.");
             Debug.Assert(attackRangeIndependent, "AttackRange is shared.");
+            Debug.Assert(damageTypeIndependent, "DamageType is shared.");
             Debug.Assert(configUnchanged, "MonsterConfig was modified.");
+
             Debug.Assert(
                 configAttackRangeUnchanged,
                 "MonsterConfig attack range was modified.");
+
+            Debug.Assert(
+                configDamageTypeUnchanged,
+                "MonsterConfig damage type was modified.");
         }
     }
 }

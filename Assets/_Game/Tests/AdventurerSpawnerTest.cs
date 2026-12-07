@@ -1,5 +1,7 @@
+
 using UnityEngine;
 using Guildbound.Core.Adventurers;
+using Guildbound.Core.Combat;
 using Guildbound.Systems.Adventurers;
 using Guildbound.Presentation.Adventurers;
 
@@ -37,13 +39,32 @@ namespace Guildbound.Tests
         [SerializeField]
         private float rangedAttackRange = 4f;
 
+        [Header("Attack Damage Type Test Settings")]
+        [SerializeField]
+        private int magicalRangedCount = 1;
+
         private void Start()
         {
             int actualRangedCount =
                 Mathf.Clamp(rangedCount, 0, generateCount);
 
+            int actualMagicalRangedCount =
+                Mathf.Clamp(
+                    magicalRangedCount,
+                    0,
+                    actualRangedCount);
+
             int meleeCount =
                 generateCount - actualRangedCount;
+
+            int physicalRangedCount =
+                actualRangedCount - actualMagicalRangedCount;
+
+            Debug.Log(
+                "[Adventurer Spawn Settings]\n" +
+                $"Melee Physical: {meleeCount}\n" +
+                $"Ranged Physical: {physicalRangedCount}\n" +
+                $"Ranged Magical: {actualMagicalRangedCount}");
 
             for (int i = 0; i < generateCount; i++)
             {
@@ -51,11 +72,24 @@ namespace Guildbound.Tests
                     AdventurerGenerator.Generate(
                         raceConfig, nameConfig);
 
-                bool isRanged = i >= meleeCount;
+                // 근거리 / 원거리 구분
+                bool isRanged =
+                    i >= meleeCount;
 
+                // 물리 / 마법 공격 구분
+                bool isMagical =
+                    isRanged &&
+                    i >= meleeCount + physicalRangedCount;
+
+                // 공격 범위 설정
                 data.Stats.AttackRange = isRanged
                     ? rangedAttackRange
                     : meleeAttackRange;
+
+                // 기본 공격 유형 설정
+                data.Stats.BasicAttackDamageType = isMagical
+                    ? DamageType.Magical
+                    : DamageType.Physical;
 
                 float z =
                     (i - (generateCount - 1) / 2f) * spacing;
@@ -73,7 +107,10 @@ namespace Guildbound.Tests
                     $"Spawned: {adventurer.Data.Name} " +
                     $"at {position}\n" +
                     $"Attack Type: {attackType}\n" +
-                    $"Attack Range: {data.Stats.AttackRange:F2}");
+                    $"Damage Type: {data.Stats.BasicAttackDamageType}\n" +
+                    $"Attack Range: {data.Stats.AttackRange:F2}\n" +
+                    $"Physical Attack: {data.Stats.PhysicalAttack:F2}\n" +
+                    $"Magic Attack: {data.Stats.MagicAttack:F2}");
             }
         }
     }

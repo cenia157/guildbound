@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using Guildbound.Core.Combat;
@@ -74,11 +75,16 @@ namespace Guildbound.Systems.Combat
             ICombatant attacker,
             ICombatant target)
         {
+            // 공격자의 기본 공격 유형 확인
+            DamageType damageType =
+                attacker.Stats.BasicAttackDamageType;
+
+            // 공격 유형에 따른 데미지 계산
             CombatDamageResult result =
                 CombatDamageCalculator.Calculate(
                     attacker.Stats,
                     target.Stats,
-                    DamageType.Physical);
+                    damageType);
 
             float appliedDamage =
                 CombatDamageHandler.ApplyDamage(
@@ -92,6 +98,7 @@ namespace Guildbound.Systems.Combat
             Debug.Log(
                 $"[Combat Attack] " +
                 $"{attacker.Name} -> {target.Name}\n" +
+                $"Damage Type: {damageType}\n" +
                 $"Damage: {result.Damage:F2}\n" +
                 $"Applied Damage: {appliedDamage:F2}\n" +
                 $"Critical: {result.IsCritical}\n" +

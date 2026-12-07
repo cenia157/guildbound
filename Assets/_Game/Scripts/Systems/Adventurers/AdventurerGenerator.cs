@@ -1,3 +1,4 @@
+
 using System;
 using Guildbound.Core.Adventurers;
 using Guildbound.Core.Combat;
@@ -131,6 +132,8 @@ namespace Guildbound.Systems.Adventurers
 
                 PhysicalDefense = 0f,
                 MagicDefense = 0f,
+
+                BasicAttackDamageType = DamageType.Physical,
 
                 AttackRange = 1f,
                 CriticalRate = 0f,

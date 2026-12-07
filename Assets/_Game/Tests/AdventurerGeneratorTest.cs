@@ -1,6 +1,8 @@
+
 using System.Text;
 using UnityEngine;
 using Guildbound.Core.Adventurers;
+using Guildbound.Core.Combat;
 using Guildbound.Systems.Adventurers;
 
 namespace Guildbound.Tests
@@ -28,6 +30,11 @@ namespace Guildbound.Tests
                     Mathf.Approximately(
                         adventurer.Stats.AttackRange, 1f),
                     "Invalid initial adventurer attack range.");
+
+                Debug.Assert(
+                    adventurer.Stats.BasicAttackDamageType ==
+                    DamageType.Physical,
+                    "Invalid initial adventurer attack damage type.");
 
                 PrintAdventurer(adventurer);
             }
@@ -81,6 +88,7 @@ namespace Guildbound.Tests
             sb.AppendLine($"MaxMana: {adventurer.Stats.MaxMana:F2}");
             sb.AppendLine($"PhysicalAttack: {adventurer.Stats.PhysicalAttack:F2}");
             sb.AppendLine($"MagicAttack: {adventurer.Stats.MagicAttack:F2}");
+            sb.AppendLine($"BasicAttackDamageType: {adventurer.Stats.BasicAttackDamageType}");
             sb.AppendLine($"AttackRange: {adventurer.Stats.AttackRange:F2}");
             sb.AppendLine($"CriticalRate: {adventurer.Stats.CriticalRate:P2}");
             sb.AppendLine($"AttackSpeed: {adventurer.Stats.AttackSpeed:F2}");

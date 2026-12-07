@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Core.Monsters.MonsterConfig
   MonsterName: Slime
   BaseStats:
-    MaxHealth: 25
+    MaxHealth: 40
     MaxMana: 0
     PhysicalAttack: 35
-    MagicAttack: 0
+    MagicAttack: 35
     PhysicalDefense: 10
     MagicDefense: 10
+    BasicAttackDamageType: 1
+    AttackRange: 1
     CriticalRate: 0
     AttackSpeed: 0.5
     MovementSpeed: 1.5

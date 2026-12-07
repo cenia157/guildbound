@@ -1,3 +1,4 @@
+
 using System;
 
 namespace Guildbound.Core.Combat
@@ -13,6 +14,8 @@ namespace Guildbound.Core.Combat
 
         public float PhysicalDefense;
         public float MagicDefense;
+
+        public DamageType BasicAttackDamageType = DamageType.Physical;
 
         public float AttackRange = 1f;
         public float CriticalRate;
