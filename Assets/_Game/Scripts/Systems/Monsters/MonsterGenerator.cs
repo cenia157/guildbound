@@ -41,6 +41,7 @@ namespace Guildbound.Systems.Monsters
                 PhysicalDefense = source.PhysicalDefense,
                 MagicDefense = source.MagicDefense,
 
+                AttackRange = source.AttackRange,
                 CriticalRate = source.CriticalRate,
                 AttackSpeed = source.AttackSpeed,
                 MovementSpeed = source.MovementSpeed,

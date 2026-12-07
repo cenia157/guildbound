@@ -30,6 +30,12 @@ namespace Guildbound.Tests
                     ids.Add(monster.Id),
                     "Duplicate monster ID detected.");
 
+                Debug.Assert(
+                    Mathf.Approximately(
+                        monster.Stats.AttackRange,
+                        monsterConfig.BaseStats.AttackRange),
+                    "Monster attack range was not copied correctly.");
+
                 PrintMonster(monster);
             }
 
@@ -52,6 +58,7 @@ namespace Guildbound.Tests
             sb.AppendLine($"MaxMana: {monster.Stats.MaxMana:F2}");
             sb.AppendLine($"PhysicalAttack: {monster.Stats.PhysicalAttack:F2}");
             sb.AppendLine($"MagicAttack: {monster.Stats.MagicAttack:F2}");
+            sb.AppendLine($"AttackRange: {monster.Stats.AttackRange:F2}");
             sb.AppendLine($"CriticalRate: {monster.Stats.CriticalRate:P2}");
             sb.AppendLine($"AttackSpeed: {monster.Stats.AttackSpeed:F2}");
             sb.AppendLine($"MovementSpeed: {monster.Stats.MovementSpeed:F2}");
@@ -71,10 +78,14 @@ namespace Guildbound.Tests
         {
             float originalAttack = second.Stats.PhysicalAttack;
             float originalHealth = second.CombatState.CurrentHealth;
+            float originalAttackRange = second.Stats.AttackRange;
+
             float configAttack = monsterConfig.BaseStats.PhysicalAttack;
+            float configAttackRange = monsterConfig.BaseStats.AttackRange;
 
             first.Stats.PhysicalAttack += 10f;
             first.CombatState.CurrentHealth -= 10f;
+            first.Stats.AttackRange += 3f;
 
             bool statsIndependent =
                 second.Stats.PhysicalAttack == originalAttack;
@@ -82,18 +93,34 @@ namespace Guildbound.Tests
             bool stateIndependent =
                 second.CombatState.CurrentHealth == originalHealth;
 
+            bool attackRangeIndependent =
+                Mathf.Approximately(
+                    second.Stats.AttackRange,
+                    originalAttackRange);
+
             bool configUnchanged =
                 monsterConfig.BaseStats.PhysicalAttack == configAttack;
+
+            bool configAttackRangeUnchanged =
+                Mathf.Approximately(
+                    monsterConfig.BaseStats.AttackRange,
+                    configAttackRange);
 
             Debug.Log(
                 "===== Independence Test =====\n" +
                 $"CombatStats: {statsIndependent}\n" +
                 $"CombatState: {stateIndependent}\n" +
-                $"Config Unchanged: {configUnchanged}");
+                $"AttackRange: {attackRangeIndependent}\n" +
+                $"Config Unchanged: {configUnchanged}\n" +
+                $"Config AttackRange Unchanged: {configAttackRangeUnchanged}");
 
             Debug.Assert(statsIndependent, "CombatStats is shared.");
             Debug.Assert(stateIndependent, "CombatState is shared.");
+            Debug.Assert(attackRangeIndependent, "AttackRange is shared.");
             Debug.Assert(configUnchanged, "MonsterConfig was modified.");
+            Debug.Assert(
+                configAttackRangeUnchanged,
+                "MonsterConfig attack range was modified.");
         }
     }
 }

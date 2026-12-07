@@ -14,6 +14,7 @@ namespace Guildbound.Core.Combat
         public float PhysicalDefense;
         public float MagicDefense;
 
+        public float AttackRange = 1f;
         public float CriticalRate;
         public float AttackSpeed;
         public float MovementSpeed;

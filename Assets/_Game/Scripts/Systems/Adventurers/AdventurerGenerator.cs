@@ -125,11 +125,15 @@ namespace Guildbound.Systems.Adventurers
             {
                 MaxHealth = ability.Health,
                 MaxMana = ability.Mana,
+
                 PhysicalAttack = ability.Strength,
                 MagicAttack = ability.Intelligence,
-                CriticalRate = 0f,
+
                 PhysicalDefense = 0f,
                 MagicDefense = 0f,
+
+                AttackRange = 1f,
+                CriticalRate = 0f,
                 AttackSpeed = ability.AttackSpeed,
                 MovementSpeed = ability.MovementSpeed,
                 Evasion = ability.Evasion

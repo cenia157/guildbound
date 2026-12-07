@@ -24,6 +24,11 @@ namespace Guildbound.Tests
                     AdventurerGenerator.Generate(
                         raceConfig, nameConfig);
 
+                Debug.Assert(
+                    Mathf.Approximately(
+                        adventurer.Stats.AttackRange, 1f),
+                    "Invalid initial adventurer attack range.");
+
                 PrintAdventurer(adventurer);
             }
         }
@@ -76,6 +81,7 @@ namespace Guildbound.Tests
             sb.AppendLine($"MaxMana: {adventurer.Stats.MaxMana:F2}");
             sb.AppendLine($"PhysicalAttack: {adventurer.Stats.PhysicalAttack:F2}");
             sb.AppendLine($"MagicAttack: {adventurer.Stats.MagicAttack:F2}");
+            sb.AppendLine($"AttackRange: {adventurer.Stats.AttackRange:F2}");
             sb.AppendLine($"CriticalRate: {adventurer.Stats.CriticalRate:P2}");
             sb.AppendLine($"AttackSpeed: {adventurer.Stats.AttackSpeed:F2}");
             sb.AppendLine($"MovementSpeed: {adventurer.Stats.MovementSpeed:F2}");
