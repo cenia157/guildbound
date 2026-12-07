@@ -151,7 +151,7 @@ MonoBehaviour:
   spawner: {fileID: 677405178}
   raceConfig: {fileID: 11400000, guid: 2ef803fd82f43b644ba3ee1b523e1255, type: 2}
   nameConfig: {fileID: 11400000, guid: 491ec2cb8e7df95488bfe8bea106cec3, type: 2}
-  generateCount: 6
+  generateCount: 100
   spacing: 1.5
   spawnX: -2
 --- !u!4 &312852147
@@ -556,9 +556,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Presentation.Combat.CombatBattleController
   combatRegistry: {fileID: 1040607431}
   attackRange: 1
-  adventurerMinimumDistance: 0.1
-  monsterMinimumDistance: 0.4
-  enemyMinimumDistance: 1
   maxBattleDuration: 120
   battleState: 0
   elapsedTime: 0
@@ -1000,50 +997,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1466489085
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1466489087}
-  - component: {fileID: 1466489086}
-  m_Layer: 0
-  m_Name: CombatCollisionTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1466489086
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1466489085}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2531077dcfc015b4bbfdab7bcc27c3f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Tests.CombatCollisionTest
---- !u!4 &1466489087
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1466489085}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.99472, y: -0, z: -0.7973}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1489018907
 GameObject:
   m_ObjectHideFlags: 0
@@ -1272,50 +1225,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1852072068
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1852072069}
-  - component: {fileID: 1852072070}
-  m_Layer: 0
-  m_Name: CombatAttackPositionTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1852072069
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1852072068}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.99472, y: 0, z: -0.7973}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1852072070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1852072068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba34de7ec9a435846a1d790738840065, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Guildbound.Tests.CombatAttackPositionTest
 --- !u!1 &2102481424
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,5 +1280,3 @@ SceneRoots:
   - {fileID: 775911017}
   - {fileID: 697835863}
   - {fileID: 1510988045}
-  - {fileID: 1466489087}
-  - {fileID: 1852072069}

@@ -24,6 +24,7 @@ namespace Guildbound.Tests
         {
             Debug.Log("[Combat Movement Test Started]");
 
+            // 기존 이동 테스트
             RunTest("Straight Movement", TestStraightMovement);
             RunTest("Movement Speed Limit", TestMovementSpeedLimit);
             RunTest("Attack Range Entry", TestAttackRangeEntry);
@@ -35,12 +36,33 @@ namespace Guildbound.Tests
             RunTest("Same Team", TestSameTeam);
             RunTest("Zero Delta Time", TestZeroDeltaTime);
 
+            // 좌우 공격 범위 테스트
+            RunTest("Left Side Attack", TestLeftSideAttack);
+            RunTest("Right Side Attack", TestRightSideAttack);
+            RunTest("Upper Side Rejected", TestUpperSideRejected);
+            RunTest("Lower Side Rejected", TestLowerSideRejected);
+            RunTest("Center Rejected", TestCenterRejected);
+            RunTest("Rectangle Corner", TestRectangleCorner);
+
+            // 좌우 공격 위치 이동 테스트
+            RunTest("Move From Upper Side", TestMoveFromUpperSide);
+            RunTest("Move From Lower Side", TestMoveFromLowerSide);
+            RunTest("Move From Center", TestMoveFromCenter);
+
+            // 공통 규칙 테스트
+            RunTest("Monster Side Attack", TestMonsterSideAttack);
+            RunTest("Overlap Allowed", TestOverlapAllowed);
+
             Debug.Log(
-                $"[Combat Movement Test Finished]\n" +
+                "[Combat Movement Test Finished]\n" +
                 $"Passed: {passedCount}\n" +
                 $"Failed: {failedCount}\n" +
                 $"Total: {passedCount + failedCount}");
         }
+
+        // ========================================
+        // 테스트 실행 및 초기화
+        // ========================================
 
         private void RunTest(string name, Func<bool> test)
         {
@@ -62,9 +84,7 @@ namespace Guildbound.Tests
             catch (Exception exception)
             {
                 failedCount++;
-
-                Debug.LogError(
-                    $"[ERROR] {name}: {exception}");
+                Debug.LogError($"[ERROR] {name}\n{exception}");
             }
             finally
             {
@@ -75,12 +95,12 @@ namespace Guildbound.Tests
         private void Setup()
         {
             mover = CreateCombatant(
-                "Mover",
+                "Adventurer",
                 CombatTeam.Adventurer,
                 Vector3.zero);
 
             target = CreateCombatant(
-                "Target",
+                "Monster",
                 CombatTeam.Monster,
                 new Vector3(5f, 0f, 0f));
 
@@ -96,6 +116,10 @@ namespace Guildbound.Tests
 
             objects.Clear();
         }
+
+        // ========================================
+        // 기존 이동 테스트
+        // ========================================
 
         private bool TestStraightMovement()
         {
@@ -127,10 +151,7 @@ namespace Guildbound.Tests
             return Approximately(
                 CombatMovement.GetDistance(mover, target),
                 AttackRange)
-                && CombatMovement.IsInRange(
-                    mover,
-                    target,
-                    AttackRange);
+                && IsInRange();
         }
 
         private bool TestAlreadyInRange()
@@ -196,7 +217,7 @@ namespace Guildbound.Tests
         private bool TestSameTeam()
         {
             target = CreateCombatant(
-                "Ally Target",
+                "Ally",
                 CombatTeam.Adventurer,
                 new Vector3(5f, 0f, 0f));
 
@@ -216,6 +237,151 @@ namespace Guildbound.Tests
                 Vector3.zero);
         }
 
+        // ========================================
+        // 좌우 공격 범위 테스트
+        // ========================================
+
+        private bool TestLeftSideAttack()
+        {
+            SetPositions(
+                new Vector3(-0.8f, 0f, 0f));
+
+            return IsInRange();
+        }
+
+        private bool TestRightSideAttack()
+        {
+            SetPositions(
+                new Vector3(0.8f, 0f, 0f));
+
+            return IsInRange();
+        }
+
+        private bool TestUpperSideRejected()
+        {
+            SetPositions(
+                new Vector3(0f, 0f, 0.8f));
+
+            return !IsInRange();
+        }
+
+        private bool TestLowerSideRejected()
+        {
+            SetPositions(
+                new Vector3(0f, 0f, -0.8f));
+
+            return !IsInRange();
+        }
+
+        private bool TestCenterRejected()
+        {
+            SetPositions(Vector3.zero);
+
+            return !IsInRange();
+        }
+
+        private bool TestRectangleCorner()
+        {
+            SetPositions(
+                new Vector3(1f, 0f, 0.5f));
+
+            return IsInRange();
+        }
+
+        // ========================================
+        // 좌우 공격 위치 이동 테스트
+        // ========================================
+
+        private bool TestMoveFromUpperSide()
+        {
+            SetPositions(
+                new Vector3(0f, 0f, 2f));
+
+            Move(1f);
+
+            return IsInRange()
+                && Approximately(
+                    mover.Transform.position,
+                    new Vector3(-0.2f, 0f, 0.5f));
+        }
+
+        private bool TestMoveFromLowerSide()
+        {
+            SetPositions(
+                new Vector3(0f, 0f, -2f));
+
+            Move(1f);
+
+            return IsInRange()
+                && Approximately(
+                    mover.Transform.position,
+                    new Vector3(-0.2f, 0f, -0.5f));
+        }
+
+        private bool TestMoveFromCenter()
+        {
+            SetPositions(Vector3.zero);
+
+            Move(1f);
+
+            return IsInRange()
+                && Approximately(
+                    mover.Transform.position,
+                    new Vector3(-0.2f, 0f, 0f));
+        }
+
+        // ========================================
+        // 공통 규칙 테스트
+        // ========================================
+
+        private bool TestMonsterSideAttack()
+        {
+            mover = CreateCombatant(
+                "Monster Attacker",
+                CombatTeam.Monster,
+                new Vector3(0f, 0f, 0.8f));
+
+            target = CreateCombatant(
+                "Adventurer Target",
+                CombatTeam.Adventurer,
+                Vector3.zero);
+
+            mover.Stats.MovementSpeed = 3f;
+
+            bool upperRejected = !IsInRange();
+
+            Move(1f);
+
+            bool sideAccepted = IsInRange();
+
+            return upperRejected && sideAccepted;
+        }
+
+        private bool TestOverlapAllowed()
+        {
+            TestCombatant ally = CreateCombatant(
+                "Ally",
+                CombatTeam.Adventurer,
+                new Vector3(4f, 0f, 0f));
+
+            Move(2f);
+
+            return IsInRange()
+                && Approximately(
+                    mover.Transform.position,
+                    ally.Transform.position);
+        }
+
+        // ========================================
+        // 공통 메서드
+        // ========================================
+
+        private void SetPositions(Vector3 moverPosition)
+        {
+            mover.Transform.position = moverPosition;
+            target.Transform.position = Vector3.zero;
+        }
+
         private void Move(float deltaTime)
         {
             CombatMovement.MoveTowards(
@@ -223,6 +389,14 @@ namespace Guildbound.Tests
                 target,
                 AttackRange,
                 deltaTime);
+        }
+
+        private bool IsInRange()
+        {
+            return CombatMovement.IsInRange(
+                mover,
+                target,
+                AttackRange);
         }
 
         private bool Approximately(float a, float b)
@@ -252,6 +426,10 @@ namespace Guildbound.Tests
                 team);
         }
 
+        // ========================================
+        // 테스트용 전투 객체
+        // ========================================
+
         private class TestCombatant : ICombatant
         {
             public string Id { get; } =
@@ -265,11 +443,10 @@ namespace Guildbound.Tests
 
             public CombatStats Stats { get; } = new();
 
-            public CombatState CombatState { get; } =
-                new()
-                {
-                    CurrentHealth = 100f
-                };
+            public CombatState CombatState { get; } = new()
+            {
+                CurrentHealth = 100f
+            };
 
             public bool IsDead => CombatState.IsDead;
 
