@@ -15,7 +15,15 @@ namespace Guildbound.Systems.Combat
             if (combatant == null || combatants == null)
                 return;
 
-            if (!combatant.IsInitialized || combatant.IsDead)
+            if (!combatant.IsInitialized)
+                return;
+
+            // 도발 상태 및 지속 시간 갱신
+            CombatTauntSystem.Tick(
+                combatant,
+                deltaTime);
+
+            if (combatant.IsDead)
                 return;
 
             float attackRange =
@@ -41,9 +49,9 @@ namespace Guildbound.Systems.Combat
                 target);
 
             if (!CombatMovement.IsInRange(
-                    combatant,
-                    target,
-                    attackRange))
+                combatant,
+                target,
+                attackRange))
             {
                 CombatMovement.MoveTowards(
                     combatant,
@@ -55,8 +63,8 @@ namespace Guildbound.Systems.Combat
             }
 
             if (!CombatAttackTimer.CanAttack(
-                    combatant.Stats,
-                    combatant.CombatState))
+                combatant.Stats,
+                combatant.CombatState))
                 return;
 
             ExecuteAttack(combatant, target);

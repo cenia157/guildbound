@@ -7,10 +7,12 @@ namespace Guildbound.Core.Combat
     {
         public float CurrentHealth;
         public float CurrentMana;
-
         public float AttackCooldown;
 
         public string CurrentTargetId;
+
+        public string TauntTargetId;
+        public float TauntRemainingTime;
 
         public bool IsDead => CurrentHealth <= 0f;
     }

@@ -15,12 +15,23 @@ namespace Guildbound.Systems.Combat
             if (!attacker.IsInitialized || attacker.IsDead)
                 return null;
 
+            // 1. 도발 대상 확인
+            ICombatant tauntTarget =
+                CombatTauntSystem.GetTauntTarget(
+                    attacker,
+                    combatants);
+
+            if (tauntTarget != null)
+                return tauntTarget;
+
+            // 2. 기존 공격 대상 확인
             ICombatant currentTarget =
                 FindCurrentTarget(attacker, combatants);
 
             if (currentTarget != null)
                 return currentTarget;
 
+            // 3. 새로운 공격 대상 탐색
             ICombatant newTarget =
                 CombatTargetFinder.FindNearestEnemy(
                     attacker,
